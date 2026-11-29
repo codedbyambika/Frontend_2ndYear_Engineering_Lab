@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <title>FocusFlow — Study smarter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"
+          ><span class="brand-mark">✦</span
+          ><span>Focus<span class="brand-light">Flow</span></span></a
+        >
+        <div class="side-label">WORKSPACE</div>
+        <button class="nav-item active" data-view="all">
+          <span>▦</span> My dashboard
+        </button>
+        <button class="nav-item" data-view="today">
+          <span>◷</span> Today's tasks
+        </button>
+        <button class="nav-item" data-view="completed">
+          <span>✓</span> Completed
+        </button>
+        <div class="side-label focus-label">FOCUS TOOLS</div>
+        <button class="nav-item" id="focusNav">
+          <span>◉</span> Focus timer
+        </button>
+        <div class="sidebar-bottom">
+          <div class="quote-card">
+            <div class="quote-icon">✧</div>
+            <p>Small steps every day add up to big results.</p>
+            <span>YOUR DAILY REMINDER</span>
+          </div>
+          <div class="profile">
+            <div class="avatar">S</div>
+            <div>
+              <strong>Student workspace</strong
+              ><small>Keep showing up ✨</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark">✦</span> FocusFlow
+          </div>
+          <div class="breadcrumb">
+            Workspace <span>/</span>
+            <strong id="pageLabel">My dashboard</strong>
+          </div>
+          <div class="top-date" id="todayDate"></div>
+        </header>
+
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow">
+              <span class="live-dot"></span> YOUR PERSONAL STUDY SPACE
+            </div>
+            <h1>Make today <span>count.</span></h1>
+            <p class="subheading">
+              A little progress each day leads to big results.
+            </p>
+          </div>
+          <button class="primary-btn" id="openTaskBtn">
+            <span>＋</span> Add new task
+          </button>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Tasks completed</span><span class="stat-icon green">✓</span>
+            </div>
+            <div class="stat-number" id="completedCount">0</div>
+            <div class="stat-foot">
+              <span class="green-text">Great work!</span> Keep your momentum.
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Pending tasks</span><span class="stat-icon purple">◷</span>
+            </div>
+            <div class="stat-number" id="pendingCount">0</div>
+            <div class="stat-foot">One task at a time.</div>
+          </article>
+          <article class="stat-card progress-stat">
+            <div class="stat-top">
+              <span>Daily progress</span><span class="stat-icon orange">↗</span>
+            </div>
+            <div class="progress-line"><div id="progressBar"></div></div>
+            <div class="progress-bottom">
+              <strong id="progressPercent">0%</strong
+              ><span id="progressCaption">Let's get started</span>
+            </div>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="eyebrow">STAY ON TRACK</div>
+                <h2 id="taskHeading">Your tasks</h2>
+              </div>
+              <div class="filter-wrap">
+                <select id="taskFilter" aria-label="Filter tasks">
+                  <option value="all">All tasks</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+            </div>
+            <form class="quick-add" id="taskForm">
+              <input
+                id="taskInput"
+                type="text"
+                placeholder="What do you need to study today?"
+                maxlength="70"
+                required
+              />
+              <select id="subjectInput" aria-label="Choose subject">
+                <option value="DSA">DSA</option>
+                <option value="DBMS">DBMS</option>
+                <option value="Frontend">Frontend</option>
+                <option value="Maths">Maths</option>
+                <option value="Other">Other</option>
+              </select>
+              <select id="priorityInput" aria-label="Choose priority">
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+              </select>
+              <button class="add-btn" type="submit">Add</button>
+            </form>
+            <div class="task-list" id="taskList"></div>
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">✧</div>
+              <strong>Your study space is clear</strong>
+              <p>Add a task above and start making progress.</p>
+            </div>
+            <div class="tasks-footer">
+              <span id="taskSummary">0 tasks in your list</span
+              ><button id="clearCompleted" class="text-btn">
+                Clear completed
+              </button>
+            </div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel timer-panel" id="timerPanel">
+              <div class="panel-heading">
+                <div>
+                  <div class="eyebrow">DEEP WORK MODE</div>
+                  <h2>Focus timer</h2>
+                </div>
+                <span class="timer-spark">✦</span>
+              </div>
+              <div class="timer-tabs">
+                <button
+                  class="timer-tab active"
+                  data-minutes="25"
+                  data-mode="Focus"
+                >
+                  Focus
+                </button>
+                <button
+                  class="timer-tab"
+                  data-minutes="5"
+                  data-mode="Short break"
+                >
+                  Short break
+                </button>
+                <button
+                  class="timer-tab"
+                  data-minutes="15"
+                  data-mode="Long break"
+                >
+                  Long break
+                </button>
+              </div>
+              <div class="timer-circle">
+                <svg viewBox="0 0 220 220" aria-hidden="true">
+                  <circle class="timer-track" cx="110" cy="110" r="96"></circle>
+                  <circle
+                    class="timer-progress"
+                    id="timerProgress"
+                    cx="110"
+                    cy="110"
+                    r="96"
+                  ></circle>
+                </svg>
+                <div class="timer-center">
+                  <div class="timer-mode" id="timerMode">FOCUS SESSION</div>
+                  <div class="timer-time" id="timerDisplay">25:00</div>
+                  <div class="timer-hint" id="timerHint">
+                    Ready when you are
+                  </div>
+                </div>
+              </div>
+              <div class="timer-controls">
+                <button class="timer-start" id="startTimer">
+                  ▶ Start focus</button
+                ><button
+                  class="reset-btn"
+                  id="resetTimer"
+                  aria-label="Reset timer"
+                >
+                  ↻
+                </button>
+              </div>
+              <p class="timer-note">Stay focused. You’ve got this.</p>
+            </section>
+
+            <section class="panel tip-panel">
+              <div class="tip-heading"><span>✧</span> STUDY TIP</div>
+              <p id="studyTip">
+                Put your phone away and focus on one small task. Your future
+                self will thank you.
+              </p>
+              <button id="newTip" class="text-btn">Another tip ↗</button>
+            </section>
+          </aside>
+        </div>
+        <footer class="footer">
+          Made for better focus <span>✦</span> Your progress is saved
+          automatically.
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
