@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anime Image Gallery</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        margin: 0;
+        padding: 40px 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      .container {
+        max-width: 750px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .main-image {
+        width: 100%;
+        height: 350px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: #eee;
+      }
+
+      .thumbnails {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .thumbnails img {
+        width: 110px;
+        height: 80px;
+        object-fit: cover;
+        cursor: pointer;
+        border-radius: 5px;
+        border: 3px solid transparent;
+        transition: 0.3s;
+      }
+
+      .thumbnails img:hover {
+        border-color: #007bff;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Anime Image Gallery</h1>
+
+    <div class="container">
+      <img
+        id="mainImage"
+        class="main-image"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Anime_girl.png"
+        alt="Main Anime Image"
+      />
+
+      <div class="thumbnails">
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Anime_girl.png"
+          data-large="https://commons.wikimedia.org/wiki/Special:FilePath/Anime_girl.png"
+          alt="Anime 1"
+        />
+
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Anime_girl_publicdomainq.png"
+          data-large="https://commons.wikimedia.org/wiki/Special:FilePath/Anime_girl_publicdomainq.png"
+          alt="Anime 2"
+        />
+
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Moe_anime_girl_in_sailor_fuku.png"
+          data-large="https://commons.wikimedia.org/wiki/Special:FilePath/Moe_anime_girl_in_sailor_fuku.png"
+          alt="Anime 3"
+        />
+
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Anime_girl_portrait.jpg"
+          data-large="https://commons.wikimedia.org/wiki/Special:FilePath/Anime_girl_portrait.jpg"
+          alt="Anime 4"
+        />
+      </div>
+    </div>
+
+    <script>
+      const mainImage = document.getElementById("mainImage");
+      const thumbnails = document.querySelectorAll(".thumbnails img");
+
+      thumbnails.forEach(function (image) {
+        image.addEventListener("click", function () {
+          mainImage.src = this.getAttribute("data-large");
+        });
+      });
+    </script>
+  </body>
+</html>
