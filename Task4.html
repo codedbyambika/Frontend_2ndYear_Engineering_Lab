@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Explorer</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        background: linear-gradient(135deg, #090923, #171747, #30205c);
+        color: white;
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 18px;
+      }
+
+      .navbar-brand {
+        color: #ffffff;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      .nav-link {
+        color: white !important;
+        margin: 0 12px;
+        transition: all 0.3s ease;
+      }
+
+      /* Hover Transition */
+      .nav-link:hover {
+        color: #ffcc66 !important;
+        transform: translateY(-4px);
+      }
+
+      /* Main Section */
+      .hero {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 55px;
+        font-weight: bold;
+      }
+
+      .hero p {
+        font-size: 18px;
+        color: #ccccdd;
+        margin: 20px 0;
+      }
+
+      /* Rocket Animation */
+      .rocket {
+        font-size: 100px;
+        display: inline-block;
+        animation: rocketMove 3s ease-in-out infinite;
+      }
+
+      @keyframes rocketMove {
+        0% {
+          transform: translateY(0) rotate(-10deg);
+        }
+
+        50% {
+          transform: translateY(-40px) rotate(10deg);
+        }
+
+        100% {
+          transform: translateY(0) rotate(-10deg);
+        }
+      }
+
+      /* Button */
+      .btn-space {
+        background: #ffcc66;
+        color: #171747;
+        border-radius: 30px;
+        padding: 12px 30px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn-space:hover {
+        background: white;
+        color: #171747;
+        transform: scale(1.1);
+      }
+
+      /* Features */
+      .feature-card {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 25px;
+        border-radius: 15px;
+        transition: 0.3s;
+        height: 100%;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .feature-card h3 {
+        color: #ffcc66;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .rocket {
+          font-size: 75px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#">🚀 Space Explorer</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#missions">Missions</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero container" id="home">
+      <div>
+        <div class="rocket">🚀</div>
+
+        <h1>Explore The Universe</h1>
+
+        <p>
+          Discover the mysteries of space. Dream big, explore beyond limits!
+        </p>
+
+        <a href="#about" class="btn btn-space"> Start Exploring </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container py-5" id="about">
+      <h2 class="text-center mb-5">About Space Exploration</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <h3>🌍 Earth</h3>
+            <p>
+              Our beautiful home planet and the starting point of exploration.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <h3>🌙 Moon</h3>
+            <p>Explore the natural satellite of our planet.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card text-center">
+            <h3>🪐 Planets</h3>
+            <p>Discover fascinating planets across our solar system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Missions Section -->
+    <section class="container text-center py-5" id="missions">
+      <h2>Our Mission</h2>
+
+      <p class="mt-3">
+        Inspiring the next generation to explore space and discover new
+        possibilities.
+      </p>
+
+      <div style="font-size: 65px; animation: rocketMove 3s infinite">👨‍🚀</div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <p class="mb-0">© 2026 Space Explorer | Explore Beyond Limits 🚀</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
