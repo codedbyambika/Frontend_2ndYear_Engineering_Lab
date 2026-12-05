@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Task 6 - JavaScript Concepts</title>
+  </head>
+  <body>
+    <h1>JavaScript Functions and Array Methods</h1>
+
+    <h2>1. Functions</h2>
+    <p id="functionResult"></p>
+
+    <h2>2. Closures</h2>
+    <p id="closureResult"></p>
+
+    <h2>3. IIFE</h2>
+    <p id="iifeResult"></p>
+
+    <h2>4. Array Methods</h2>
+    <p id="mapResult"></p>
+    <p id="filterResult"></p>
+    <p id="reduceResult"></p>
+    <p id="forEachResult"></p>
+
+    <script>
+      // 1. JavaScript Function
+      function add(a, b) {
+        return a + b;
+      }
+
+      let sum = add(10, 20);
+
+      document.getElementById("functionResult").innerHTML =
+        "Sum of 10 and 20 = " + sum;
+
+      // 2. Closure
+      function counter() {
+        let count = 0;
+
+        return function () {
+          count++;
+          return count;
+        };
+      }
+
+      let increment = counter();
+
+      document.getElementById("closureResult").innerHTML =
+        "Counter: " + increment() + ", " + increment() + ", " + increment();
+
+      // 3. IIFE
+      (function () {
+        let message = "IIFE executed immediately!";
+
+        document.getElementById("iifeResult").innerHTML = message;
+      })();
+
+      // 4. Array Methods
+      let numbers = [1, 2, 3, 4, 5];
+
+      // map() - Doubles each element
+      let doubled = numbers.map(function (num) {
+        return num * 2;
+      });
+
+      document.getElementById("mapResult").innerHTML =
+        "Map (Doubled): " + doubled;
+
+      // filter() - Selects even numbers
+      let evenNumbers = numbers.filter(function (num) {
+        return num % 2 === 0;
+      });
+
+      document.getElementById("filterResult").innerHTML =
+        "Filter (Even Numbers): " + evenNumbers;
+
+      // reduce() - Calculates sum
+      let total = numbers.reduce(function (sum, num) {
+        return sum + num;
+      }, 0);
+
+      document.getElementById("reduceResult").innerHTML =
+        "Reduce (Sum): " + total;
+
+      // forEach() - Displays each element
+      let output = "";
+
+      numbers.forEach(function (num) {
+        output += num + " ";
+      });
+
+      document.getElementById("forEachResult").innerHTML =
+        "forEach (Elements): " + output;
+    </script>
+  </body>
+</html>
