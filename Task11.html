@@ -1,0 +1,132 @@
+<!doctype html>
+<html>
+  <head>
+    <title>jQuery Effects</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #f2f2f2;
+        padding: 30px;
+      }
+
+      .container {
+        background: white;
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 500px;
+        border-radius: 10px;
+      }
+
+      h2 {
+        color: #333;
+      }
+
+      .question {
+        background: #ddd;
+        padding: 12px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .answer {
+        display: none;
+        padding: 12px;
+        background: #eee;
+      }
+
+      button {
+        padding: 10px 15px;
+        cursor: pointer;
+        background: steelblue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        margin: 5px;
+      }
+
+      input {
+        display: block;
+        padding: 10px;
+        margin: 10px 0;
+        width: 90%;
+      }
+
+      #loginForm {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>FAQ Section</h2>
+
+      <div class="question">1. What is jQuery?</div>
+      <div class="answer">jQuery is a JavaScript library.</div>
+
+      <div class="question">2. What is HTML?</div>
+      <div class="answer">HTML is used to create web pages.</div>
+
+      <div class="question">3. What is CSS?</div>
+      <div class="answer">CSS is used to style web pages.</div>
+    </div>
+
+    <div class="container">
+      <h2>Change CSS Properties</h2>
+
+      <p id="text">Click the button to change my style.</p>
+
+      <button id="change">Change CSS</button>
+    </div>
+
+    <div class="container">
+      <h2>Login Form Animation</h2>
+
+      <button id="show">Show Login</button>
+      <button id="hide">Hide Login</button>
+
+      <form id="loginForm">
+        <input type="text" placeholder="Enter Username" required />
+        <input type="password" placeholder="Enter Password" required />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        // FAQ Toggle Effect
+        $(".question").click(function () {
+          $(this).next(".answer").slideToggle();
+        });
+
+        // Dynamically Change CSS
+        $("#change").click(function () {
+          $("#text").css({
+            color: "red",
+            "font-size": "22px",
+            "background-color": "yellow",
+          });
+        });
+
+        // Fade In Animation
+        $("#show").click(function () {
+          $("#loginForm").fadeIn(1000);
+        });
+
+        // Fade Out Animation
+        $("#hide").click(function () {
+          $("#loginForm").fadeOut(1000);
+        });
+
+        // Prevent form submission for demonstration
+        $("#loginForm").submit(function (e) {
+          e.preventDefault();
+          alert("Login Successful!");
+        });
+      });
+    </script>
+  </body>
+</html>
